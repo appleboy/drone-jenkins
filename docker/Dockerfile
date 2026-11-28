@@ -12,7 +12,8 @@ LABEL org.opencontainers.image.source=https://github.com/appleboy/drone-jenkins
 LABEL org.opencontainers.image.description="Drone Jenkins"
 LABEL org.opencontainers.image.licenses=MIT
 
-RUN apk add --no-cache ca-certificates && \
+RUN apk upgrade --no-cache libssl3 libcrypto3 && \
+  apk add --no-cache ca-certificates && \
   rm -rf /var/cache/apk/*
 
 RUN addgroup -g 1000 drone && \
